@@ -5,12 +5,12 @@ KT es un lenguaje de programación orientado a objetos y de tipado seguro, el le
 ## Hola Mundo
 
 ```kt
-fun main(): void {
+fun main(): Void {
     print("Hola Mundo");
 }
 ```
 
-El programa "Hola Mundo" comienza con la declaración de una función cuyo nombre debe ser `main` y y el tipo de retorno debe ser `void`. Esta función es el punto de partida de la ejecución del programa. La función `print` recibe una instancia de la clase `String` e imprime en consola el texto seguido de un salto de línea. Todas las instrucciones deben terminar con un punto y coma.
+El programa "Hola Mundo" comienza con la declaración de una función cuyo nombre debe ser `main` y y el tipo de retorno debe ser `Void`. Esta función es el punto de partida de la ejecución del programa. La función `print` recibe una instancia de la clase `String` e imprime en consola el texto seguido de un salto de línea. Todas las instrucciones deben terminar con un punto y coma.
 
 ## Tipos y variables
 
@@ -22,12 +22,46 @@ Un identificador es un nombre de variable. Un identificador es una secuencia de 
 
 Los desarrolladores de KT pueden crear nuevos tipos llamados clases (`class`). Estos son tratados siempre por referencia. Un tipo de `class` define una estructura de datos que contiene miembros de datos (campos) y miembros de funciones (métodos, propiedades y otros). Los tipos de clase admiten la herencia única y el polimorfismo, mecanismos mediante los cuales las clases derivadas pueden ampliar y especializar las clases base.
 
-KT admite listas unidimensionales de cualquier tipo. A diferencia de los tipos enumerados anteriormente, las listas poseen genericidad. Por ejemplo, `list<Int>` es una lista unidimensional de `Int` y `list<list<Int>>` es una lista unidimensional de listas unidimensionales de `Int`.
+KT admite listas unidimensionales de cualquier tipo. A diferencia de los tipos enumerados anteriormente, las listas poseen genericidad. Por ejemplo, `List<Int>` es una lista unidimensional de `Int` y `List<List<Int>>` es una lista unidimensional de listas unidimensionales de `Int`.
 
-KT admite diccionarios con llave y valor genéricos. La llave solo puede ser un tipo entre `Int`, `Float` y `String`, mientras el valor puede ser cualquier tipo válido en nuestro lenguaje. El tipado se puede establecer como `dict<Int, list<String>>` para hablar de un diccionario de llaves enteras y con listas de cadenas como valor.
+KT admite diccionarios con llave y valor genéricos. La llave solo puede ser un tipo entre `Int`, `Float` y `String`, mientras el valor puede ser cualquier tipo válido en nuestro lenguaje. El tipado se puede establecer como `Dict<Int, List<String>>` para hablar de un diccionario de llaves enteras y con listas de cadenas como valor.
 
-Los tipos básicos no son nulleables, ni las listas o diccionarios, cualquier variable tipada con alguna otra clase permite la asignación del valor `null`.
+El lenguaje posee inferencia de tipo en la creación de variables y propiedades, siempre que sea posible extraer dicha información de la expresión que se asigna. Todos los tipos en el lenguaje son pueden ser `null`, cualquier variable tipada permite la asignación del valor `null`.
 
 El sistema de tipos está unificado de modo que un valor de cualquier tipo puede tratarse como un `Object`. Cada tipo en KT se deriva directa o indirectamente del tipo de clase de `Object`, y `Object` es la última clase base de todos los tipos.
 
 ## Estructura del programa
+
+Los conceptos principales de organización son las clases y las funciones. El ambiente global puede contener definiciones de clases y funciones, a la vez las clases pueden contener métodos que podrán ser llamados a partir de las instancias de estos tipos.
+
+```kt
+class IntStackNode {
+    fun init(value: Int): Void {
+        attr value: Int = value;
+        attr prev: IntStackNode = null;
+    }
+}
+
+class IntStack {
+    fun init(): Void {
+        attr top: IntStackNode = null;
+    }
+
+    fun pop(): Int {
+        if (this.top == null) {
+            return null;
+        }
+        var top = this.top;
+        this.top = top.prev;
+        return top.value;
+    }
+
+    fun push(value: Int): Void {
+        var top = IntStackNode(value);
+        top.prev = this.top;
+        this.top = top;
+    }
+}
+```
+
+En esta implementación de un `Stack` de `Int` se pueden apreciar los aspectos antes mencionado. Para referirnos a los atributos de las instancias en el lenguaje KT utilizamos la palabra clave `attr` en el momento de su creación.
