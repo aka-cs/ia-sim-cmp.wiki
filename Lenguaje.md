@@ -4,7 +4,7 @@ KT es un lenguaje de programación orientado a objetos y de tipado seguro, el le
 
 ## Hola Mundo
 
-```kotlin
+```kt
 fun main(): void {
     print("Hola Mundo");
 }
