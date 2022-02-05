@@ -24,9 +24,9 @@ Los desarrolladores de KT pueden crear nuevos tipos llamados clases (`class`). E
 
 KT admite listas unidimensionales de cualquier tipo. A diferencia de los tipos enumerados anteriormente, las listas poseen genericidad. Por ejemplo, `List<Int>` es una lista unidimensional de `Int` y `List<List<Int>>` es una lista unidimensional de listas unidimensionales de `Int`.
 
-KT admite diccionarios con llave y valor genéricos. La llave solo puede ser un tipo entre `Int`, `Float` y `String`, mientras el valor puede ser cualquier tipo válido en nuestro lenguaje. El tipado se puede establecer como `Dict<Int, List<String>>` para hablar de un diccionario de llaves enteras y con listas de cadenas como valor.
+KT admite diccionarios con llave y valor genéricos. La llave solo puede ser un tipo entre `Int`, `Float` y `String`, mientras el valor puede ser cualquier tipo válido en el lenguaje. El tipado se puede establecer como `Dict<Int, List<String>>` para hablar de un diccionario de llaves enteras y con listas de cadenas como valor.
 
-El lenguaje posee inferencia de tipo en la creación de variables y propiedades, siempre que sea posible extraer dicha información de la expresión que se asigna. Todos los tipos en el lenguaje son pueden ser `null`, cualquier variable tipada permite la asignación del valor `null`.
+El lenguaje posee inferencia de tipo en la creación de variables y propiedades, siempre que sea posible extraer dicha información de la expresión que se asigna. Todos los tipos en el lenguaje pueden ser `null`, cualquier variable tipada permite la asignación del valor `null`.
 
 El sistema de tipos está unificado de modo que un valor de cualquier tipo puede tratarse como un `Object`. Cada tipo en KT se deriva directa o indirectamente del tipo de clase de `Object`, y `Object` es la última clase base de todos los tipos.
 
