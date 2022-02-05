@@ -296,7 +296,7 @@ switch point:
         print("It's a 3D point, it's Z value is " + point.Z);
     }
     default {
-        print("It's is an Point.");
+        print("It's just a Point.");
     }
 ```
 
