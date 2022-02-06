@@ -1,6 +1,6 @@
 # Un recorrido por el lenguaje Kool Transpiled
 
-KT es un lenguaje de programación orientado a objetos y de tipado seguro, el lenguaje permite a los desarrolladores programar soluciones a diversos problemas. Específicamente nuestro lenguaje posee elementos que facilitan el trabajo con las simulaciones para las cuales este proyecto fue concebido. La ejecución de un programa escrito en KT se hace en el lenguaje python, pues el compilador transforma el código KT en código python.
+KT es un lenguaje de programación orientado a objetos y de tipado seguro, el lenguaje permite a los desarrolladores programar soluciones a diversos problemas. Específicamente el lenguaje posee elementos que facilitan el trabajo con las simulaciones para las cuales este proyecto fue concebido. La ejecución de un programa escrito en KT se hace en el lenguaje python, pues el compilador transforma el código KT en código python.
 
 ## Hola Mundo
 
@@ -24,7 +24,7 @@ Los desarrolladores de KT pueden crear nuevos tipos llamados clases (`class`). E
 
 KT admite listas unidimensionales de cualquier tipo. A diferencia de los tipos enumerados anteriormente, las listas poseen genericidad. Por ejemplo, `List<Int>` es una lista unidimensional de `Int` y `List<List<Int>>` es una lista unidimensional de listas unidimensionales de `Int`.
 
-KT admite diccionarios con llave y valor genéricos. La llave solo puede ser un tipo entre `Int`, `Float` y `String`, mientras el valor puede ser cualquier tipo válido en nuestro lenguaje. El tipado se puede establecer como `Dict<Int, List<String>>` para hablar de un diccionario de llaves enteras y con listas de cadenas como valor.
+KT admite diccionarios con llave y valor genéricos. La llave solo puede ser un tipo entre `Int`, `Float` y `String`, mientras el valor puede ser cualquier tipo válido en el lenguaje. El tipado se puede establecer como `Dict<Int, List<String>>` para hablar de un diccionario de llaves enteras y con listas de cadenas como valor.
 
 El lenguaje posee inferencia de tipo en la creación de variables, siempre que sea posible extraer dicha información de la expresión que se asigna. Todos los tipos en el lenguaje son pueden ser `null`, cualquier variable tipada permite la asignación del valor `null`.
 
