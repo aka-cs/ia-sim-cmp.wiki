@@ -26,7 +26,7 @@ KT admite listas unidimensionales de cualquier tipo. A diferencia de los tipos e
 
 KT admite diccionarios con llave y valor genéricos. La llave solo puede ser un tipo entre `Int`, `Float` y `String`, mientras el valor puede ser cualquier tipo válido en nuestro lenguaje. El tipado se puede establecer como `Dict<Int, List<String>>` para hablar de un diccionario de llaves enteras y con listas de cadenas como valor.
 
-El lenguaje posee inferencia de tipo en la creación de variables y propiedades, siempre que sea posible extraer dicha información de la expresión que se asigna. Todos los tipos en el lenguaje son pueden ser `null`, cualquier variable tipada permite la asignación del valor `null`.
+El lenguaje posee inferencia de tipo en la creación de variables, siempre que sea posible extraer dicha información de la expresión que se asigna. Todos los tipos en el lenguaje son pueden ser `null`, cualquier variable tipada permite la asignación del valor `null`.
 
 El sistema de tipos está unificado de modo que un valor de cualquier tipo puede tratarse como un `Object`. Cada tipo en KT se deriva directa o indirectamente del tipo de clase de `Object`, y `Object` es la última clase base de todos los tipos.
 
@@ -64,7 +64,7 @@ class IntStack {
 }
 ```
 
-En esta implementación de un `Stack` de `Int` se pueden apreciar los aspectos antes mencionado. Para referirnos a los atributos de las instancias en el lenguaje KT utilizamos la palabra clave `attr` en el momento de su creación.
+En esta implementación de un `Stack` de `Int` se pueden apreciar los aspectos antes mencionado. Para referirnos a los atributos de las instancias en el lenguaje KT utilizamos la palabra clave `attr` en el momento de su creación, siempre especificando el tipo.
 
 # Clases y objetos
 
@@ -80,8 +80,8 @@ El siguiente código muestra una declaración de una clase simple llamada `Point
 ```kt
 class Point {
     fun init(x: Int, y: Int): Void {
-        attr X = x;
-        attr Y = y;
+        attr X: Int = x;
+        attr Y: Int = y;
     }
 }
 ```
@@ -103,7 +103,7 @@ Una declaración de clase puede especificar una clase base. A continuación de e
 class Point3D: Point {
     fun init(x: Int, y:Int, z: Int): Void {
         super.init(x, y);
-        attr Z = z;
+        attr Z: Int = z;
     }
 }
 ```
@@ -115,7 +115,7 @@ Otra manera de declarar una clase es a partir de una clase base. Utilizando dire
 Point::Point3D {
     fun init(x: Int, y:Int, z: Int): Void {
         super.init(x, y);
-        attr Z = z;
+        attr Z: Int = z;
     }
 }
 ```
@@ -150,9 +150,9 @@ En el siguiente ejemplo, cada instancia de la clase `Color` tiene una copia sepa
 ```kt
 class Color {
     fun init(r: Int, g: Int, b: Int): Void {
-        attr r = r;
-        attr g = g;
-        attr b = b;
+        attr r: Int = r;
+        attr g: Int = g;
+        attr b: Int = b;
     }
 }
 ```
@@ -170,7 +170,7 @@ En el siguiente ejemplo se muestra una clase `Time` cuyas instancias poseen un c
 ```kt
 class Time {
     fun init(initial_time: Int): Void {
-        attr current_time = initial_time;
+        attr current_time: Int = initial_time;
     }
 
     fun skip(seconds: Int): Void {
@@ -221,15 +221,15 @@ La declaración de un método en una clase anula todas las declaraciones de ese 
 ```kt
 class Point {
     fun init(x: Int, y: Int): Void {
-        attr X = x;
-        attr Y = y;
+        attr X: Int = x;
+        attr Y: Int = y;
     }
 }
 
 Point::Point3D {
     fun init(x: Int, y:Int, z: Int): Void {
         super.init(x, y);
-        attr Z = z;
+        attr Z: Int = z;
     }
 }
 
