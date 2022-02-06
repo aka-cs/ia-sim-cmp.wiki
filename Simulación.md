@@ -1,0 +1,37 @@
+## Simulación de recorridos con el lenguaje Kool
+
+El objetivo principal a satisfacer con el diseño del lenguaje es su empleo en la programación y  resolución de problemas de recorrido, en los cuales uno o varios agentes sirven de medios de transporte a otros agentes o cargas, y en los que se busca optimizar una función o conjunto de ellas, dígase, obtener el menor tiempo de recorrido posible, el menor costo, entre otras, a la vez que se satisfacen las condiciones del problema y no se violan sus restricciones.
+
+Para esto, el lenguaje provee una serie de clases y funcionalidades builtin, orientadas a la simulación por eventos discretos y el empleo de agentes deductivos para representar actores del entorno. 
+
+Particularmente se proveen las implementaciones siguientes:
+
+* **Environment**: Representa al entorno donde se desarrolla la simulación, y en él se deben encontrar dispuestos todos los objetos y agentes de este. En si mismo, el entorno funge como agente, en el sentido de que, mediante una función de cambio de estados/función de acción, este revisa el estado en que se encuentra y el evento que se está llevando a cabo, y se modifica a sí mismo, a los objetos y a los agentes que se encuentran en él a consecuencia.
+
+* **Event**: Abstrae los diferentes eventos del entorno en una clase. Los eventos permiten al agente que deduce el entorno (y al entorno en si mismo) cambiar en consecuencia al suceso que representa. Los eventos sirven además como una suerte de comunicación entre un agente y el resto, y con el entorno, dado que un agente, tras analizar un evento y cambiar de estado consecuentemente, tentativamente lanzará un conjunto de eventos que servirán para especificar sucesos futuros, los cuales bien pueden afectar a otros agentes, al entorno, o a sí mismo, indicando a estos que hacer. 
+
+  De esta clase se proveen implementaciones particulares (que heredan de la implementación general), para representar los eventos que pudieran ser comunes a la mayoría de problemas estudiados, o sea, eventos de carga/descarga de objetos/agentes en el vehículo, eventos de movimiento y eventos de aparición/desaparición de objetos/agentes en el ambiente entre otros.
+
+* **MapObject**: Engloba el concepto de objeto de entorno. Está dotado de un identificador único y una posición (un string) que especifica en que localización del entorno en que se encuentra.
+
+* **Agent:** Agentes del entorno. Heredan de **MapObject** y poseen una función **update_state** que se corresponde con la función de cambio de estados del agente deductivo y puede englobar parte o totalmente a la función de acción de este. La función de cambio de estado no se encuentra implementada por defecto (no existe comportamiento común que se pueda corresponder a todos los agentes), por lo que queda a implementación del que vaya a programar la simulación, el cual deberá diseñar una clase que herede de agente e implemente esta función con el comportamiento deseado.
+
+* **GraphEnvironment**: Implementación particular de entorno, en el que hay noción de localizaciones y adyacencias entre estas. Está representado sobre un grafo.
+
+* **Vehicle**: Agente que representa a los vehículos del entorno. Consiste en un agente deductivo que planea (potencialmente mediante una inteligencia artificial) cuáles son sus objetivos en el entorno, que recorridos debe seguir para satisfacerlos, cuando cargar/descargar un objeto/agente del entorno, donde llevarlo, entre otras decisiones. El vehículo está diseñado para ser un agente más atrevido que proactivo, dado que se asume que en la mayoría de los entornos simulados a programar los objetivos no cambiarán con suficiente frecuencia, no obstante este comportamiento puede cambiarse mediante la herencia e implementación de modificaciones menores en la clase heredada. 
+
+* **MapEnvironment**: Implementación particular de entorno, en el que además de haber noción de localizaciones y adyacencias entre estas, hay noción de posición (coordenadas). También se encuentra representado sobre un grafo (hereda de **GraphEnvironment**). 
+
+* **MapVehicle**: Vehículo diseñado para el caso particular en el cual el entorno es un **MapEnvironment**, en el cual hay noción de posición. El agente está preparado para analizar el mapa, encontrar sus objetivos y establecer un orden en el cual recoger y entregarlos a todos y cada uno de ellos. Está diseñado para transportar un objetivo a la vez, desde la posición en que se encuentra, hasta su destino, para luego ir por el siguiente. Se comporta como un agente atrevido al decidir el mejor camino a un objetivo particular y de ahí al destino de este, pues asume que el objetivo no se moverá de posición, y no será transportado por otro vehículo que lo "robe": de cierta manera asume que el sistema funciona por reservas, y una vez el vehículo ha reservado su objetivo (o viceversa), este no sufre cambios de posición en lo siguiente. No obstante, este agente es proactivo al escoger el próximo objetivo, dado que, aunque el analiza todos los objetivos del mapa y se traza un orden ideal en el que podría recogerlos a todos, antes de ir por uno en particular, es demasiado atrevido suponer que el resto de objetivos no se moverán o serán reservados por otros vehículos: la idea de reservarlos todos es demasiado ambiciosa. Por esta razón, tras entregar un objetivo, el agente reanaliza el mapa, verifica que objetivos nuevos aparecieron, cuales desaparecieron, se traza una nueva ruta ideal para recogerlos todos (la aspiración del agente), y se traza una ruta para recoger al mejor objetivo (intención del agente). Este último, el algoritmo de elección de objetivos, está implementado para elegir uno aleatorio entre todos, pero al heredar de esta clase puede sobreescribirse para obtener un comportamiento inteligente al respecto, empleando algún algoritmo de IA.
+
+  Para construir los caminos desde la posición en que se encuentra al objetivo, y de este a su destino, hace uso del algoritmo AStar, empleando la distancia euclidiana entre dos puntos como heurística de longitud del camino entre estos (aprovechando la noción de posición existente en **MapEnvironment**. 
+
+El lenguaje además provee algunos algoritmos de IA para facilitarle al usuario la implementación de agentes inteligentes:
+
+* **AStar**: Implementación del algoritmo AStar para la construcción de caminos. Dado un objetivo, y la información de objetos del entorno que pudieran tenerse en cuenta, construye un camino que va de un origen a un objetivo. Por defecto la heurística no tiene implementación, y de desearse una particular, basta con heredar de AStar e implementar el método destinado al cálculo de la heurística.  
+
+* **MapAStar**: Implementación particular de AStar que emplea la distancia euclidiana entre dos puntos como heurística de longitud de camino entre estos.
+
+* **MonteCarloTreeSearch**: Implementación del algoritmo Monte Carlo Tree Search para la selección del próximo objetivo de un agente. Recibe una lista de objetivos y, asumiendo que es aspiración del agente recogerlos todos, analiza varios ordenes a seguir para visitarlos todos y en base a esta información establece cuál es el mejor para elegir como próximo objetivo. Para ponderar los nodos hojas del árbol de decisiones que construye el algoritmo, la clase posee una heurística que pondera en base a información pertinente al problema que se ataca. Por defecto la heurística no posee implementación, por lo que para usar la clase es necesario heredar e implementar una heurística consecuente.
+
+   
