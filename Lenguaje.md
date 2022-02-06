@@ -1,6 +1,6 @@
 # Un recorrido por el lenguaje Kool Transpiled
 
-KT es un lenguaje de programación orientado a objetos y de tipado seguro, el lenguaje permite a los desarrolladores programar soluciones a diversos problemas. Específicamente nuestro lenguaje posee elementos que facilitan el trabajo con las simulaciones para las cuales este proyecto fue concebido. La ejecución de un programa escrito en KT se hace en el lenguaje python, pues el compilador transforma el código KT en código python.
+KT es un lenguaje de programación orientado a objetos y de tipado seguro, el lenguaje permite a los desarrolladores programar soluciones a diversos problemas. Específicamente el lenguaje posee elementos que facilitan el trabajo con las simulaciones para las cuales este proyecto fue concebido. La ejecución de un programa escrito en KT se hace en el lenguaje python, pues el compilador transforma el código KT en código python.
 
 ## Hola Mundo
 
