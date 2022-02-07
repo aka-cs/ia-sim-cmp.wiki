@@ -50,5 +50,7 @@ Si al revisar todos los nodos no se encuentra ningún error se considera que el 
 
 ## Transpilación de código
 
-Una vez realizado el análisis semántico se procede a transpilar el código al lenguaje python, para esto se hace uso una vez más del patrón visitor para obtener las líneas de código pertinentes a cada nodo del árbol obtenido durante el proceso de parsing. Una vez se termina este proceso se agrega el directorio `builtin ` al directorio `out` con las clases y funciones que forman parte del lenguaje y se colocan los `import` pertinentes al código transpilado para que este pueda hacer uso de las funcionalidades por defecto del lenguaje, por último el código obtenido se coloca en `out` en el archivo `__main__.py`,
+Una vez realizado el análisis semántico se procede a transpilar el código al lenguaje python, para esto se hace uso una vez más del patrón visitor para llamar a la función correspondiente a cada línea del árbol. Cada una de estas funciones es responsable de generar las líneas de código transpilado correspondientes a su nodo con la indentación correspondiente para no generar errores de compilación o resultados inesperados a la hora de ejecutar el código. 
+
+Una vez se termina este proceso se agrega el directorio `builtin` al directorio `out` con las clases y funciones que forman parte del lenguaje y se colocan los `import` pertinentes al código transpilado para que este pueda hacer uso de las funcionalidades por defecto del lenguaje, por último el código obtenido se coloca en `out` en el archivo `__main__.py`,
 
