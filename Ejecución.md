@@ -15,3 +15,10 @@ $ python src examples/PickUpVehicle/simple_graph.kt
 ```
 
 # Docker
+
+El proyecto está preparado ser utilizado desde docker. Podemos construir la imagen del contenedor de forma sencilla con el comando `build` desde la raíz del proyecto.
+
+```sh
+$ docker build -t $name .
+```
+
