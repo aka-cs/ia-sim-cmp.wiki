@@ -26,6 +26,8 @@ En esta fase se procesa el código de izquierda a derecha y se agrupan las secue
 
 Para esto es necesario saber asociar una secuencia de caracteres con un tipo de token, de esta forma se pueden generar nuevos de tokens de este tipo. Para esto se hace uso de expresiones regulares, las cuales son analizadas por un parser de expresiones regulares que se crea mediante el generador de parsers LR(1) mencionado anteriormente.
 
+Los tokens obtenidos almacenan el texto correspondiente y el tipo de token, pero también poseen información sobre la línea en donde se encuentran y la columna donde empiezan, de esta forma si se detectan errores durante el proceso de parsing o de análisis semántico se puede mostrar un mensaje de error donde se ve la parte del código donde se encuentra el error
+
 Una vez terminado el análisis se devuelve una lista de tokens para que el parser se encargue de analizarlo.
 
 ### Parsing
