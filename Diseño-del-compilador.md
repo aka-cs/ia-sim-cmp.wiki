@@ -1,5 +1,3 @@
-# Diseño del compilador
-
 ## Uso del compilador
 
 Para el uso del compilador es necesario tener instalado python 3.10. El archivo principal para la ejecución del mismo es `__main__.py` localizado en el directorio `src` y recibe como argumento la dirección del archivo que se desea compilar. El resultado de esta operación se encuentra en el archivo `__main__.py` del directorio `out`, ambos se pueden ejecutar pasando el nombre del directorio que los contiene al interprete de python, como por ejemplo:
