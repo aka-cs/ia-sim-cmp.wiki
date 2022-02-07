@@ -28,6 +28,8 @@ El proceso de parsing consiste en analizar la secuencia de tokens obtenida en el
 
 El parser se implementó utilizando el generador de parsers LR(1) que permite la generación de gramáticas atributadas, luego se asocian los tokens con los terminales de la gramática y se declaran las producciones de los no terminales, los atributos correspondientes a las mismas se usan para construir los nodos del árbol deseado. Cada uno de estos nodos posee diferentes tipos, dependiendo de su función y de las estructuras que representan.
 
+En caso de encontrarse un error este se reporta usando la información almacenada en el token correspondiente de forma tal que el error sea fácil de localizar.
+
 ## Análisis semántico
 
 El objetivo del análisis semántico es validar que los predicados semánticos se cumplan, para esto se analizan los nodos del árbol obtenido durante el proceso de parsing. Esto se logra mediante el empleo del patrón visitor, que permite asociar una función que se encarga de revisar un nodo dependiendo del tipo del mismo.
@@ -39,6 +41,8 @@ Para almacenar los resultados obtenidos se hace uso de Scope, lo cual permite al
 Después de haber analizado las declaraciones de funciones y de clases, y haberles creado las instancias pertinentes de Scope se pasa a analizar el contenido de los mismos.
 
 KT también posee clases y funciones por defecto, escritas en python, por lo que se realiza una análisis de las mismas y se convierten en entidades que se agregan al Scope global, de esta forma un programador de KT puede usar los mismos y el análisis sintáctico realizará los chequeos pertinentes.
+
+En caso de encontrar un error se usa la información almacenada en los tokens para mostrar un mensaje y señalar donde se encontró el error.
 
 Si al revisar todos los nodos no se encuentra ningún error se considera que el programa cumple los predicados semánticos y está listo para ser transpilado.
 
