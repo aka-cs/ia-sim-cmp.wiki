@@ -1,4 +1,4 @@
-## Uso del compilador
+# Uso del compilador
 
 Para el uso del compilador es necesario tener instalado python 3.10. El archivo principal para la ejecución del mismo es `__main__.py` localizado en el directorio `src` y recibe como argumento la dirección del archivo que se desea compilar. El resultado de esta operación se encuentra en el archivo `__main__.py` del directorio `out`, ambos se pueden ejecutar pasando el nombre del directorio que los contiene al interprete de python, como por ejemplo:
 
@@ -6,7 +6,7 @@ Para el uso del compilador es necesario tener instalado python 3.10. El archivo 
 python out
 ```
 
-## Arquitectura del compilador
+# Arquitectura del compilador
 
 El proceso de compilación se desarrolla en 3 fases:
 
@@ -16,11 +16,11 @@ El proceso de compilación se desarrolla en 3 fases:
 
 Para el desarrollo del compilador se implementó un generador de parsers LR(1) que se usa en la etapa de análisis sintáctico.
 
-### Análisis sintáctico
+## Análisis sintáctico
 
 El análisis sintáctico se divide en 2 fases, análisis léxico y parsing.
 
-#### Análisis léxico 
+### Análisis léxico 
 
 En esta fase se procesa el código de izquierda a derecha y se agrupan las secuencias de caracteres en tokens. Los espacios en blanco y saltos de línea que no se asocian a un token son ignorados, igualmente en algunas circunstancias los comentarios son ignorados, en otras se transpilan a comentarios de python.
 
@@ -28,13 +28,13 @@ Para esto es necesario saber asociar una secuencia de caracteres con un tipo de 
 
 Una vez terminado el análisis se devuelve una lista de tokens para que el parser se encargue de analizarlo.
 
-#### Parsing
+### Parsing
 
 El proceso de parsing consiste en analizar la secuencia de tokens obtenida en el proceso anterior y producir un árbol de derivación. 
 
 El parser se implementó utilizando el generador de parsers LR(1) que permite la generación de gramáticas atributadas, luego se asocian los tokens con los terminales de la gramática y se declaran las producciones de los no terminales, los atributos correspondientes a las mismas se usan para construir los nodos del árbol deseado. Cada uno de estos nodos posee diferentes tipos, dependiendo de su función y de las estructuras que representan.
 
-### Análisis semántico
+## Análisis semántico
 
 El objetivo del análisis semántico es validar que los predicados semánticos se cumplan, para esto se analizan los nodos del árbol obtenido durante el proceso de parsing. Esto se logra mediante el empleo del patrón visitor, que permite asociar una función que se encarga de revisar un nodo dependiendo del tipo del mismo.
 
@@ -48,7 +48,7 @@ KT también posee clases y funciones por defecto, escritas en python, por lo que
 
 Si al revisar todos los nodos no se encuentra ningún error se considera que el programa cumple los predicados semánticos y está listo para ser transpilado.
 
-### Transpilación de código
+## Transpilación de código
 
 Una vez realizado el análisis semántico se procede a transpilar el código al lenguaje python, para esto se hace uso una vez más del patrón visitor para obtener las líneas de código pertinentes a cada nodo del árbol obtenido durante el proceso de parsing. Una vez se termina este proceso se agrega el directorio `builtin ` al directorio `out` con las clases y funciones que forman parte del lenguaje y se colocan los `import` pertinentes al código transpilado para que este pueda hacer uso de las funcionalidades por defecto del lenguaje, por último el código obtenido se coloca en `out` en el archivo `__main__.py`,
 
