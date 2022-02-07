@@ -25,7 +25,9 @@ $ docker build -t $name .
 Cómo podemos compilar y ejecutar un código con esta imagen ? Se debe crear un volumen a la hora de ejecutar el container que relacione la carpeta donde está el código con la carpeta `/run/` en el container, y utilizar una variable de entorno llamada `FILE` donde se especifique el nombre del archivo a compilar incluyendo la extensión. Asumiendo que el directorio actual es el directorio raíz del repositorio para ejecutar los códigos de ejemplo se utilizarían los comandos:
 
 ```sh
+docker run -v "$(pwd)/examples/Taxi/":/run/ -e FILE="program.kt" $name
 ```
 
 ```sh
+docker run -v "$(pwd)/examples/PickUpVehicle/":/run/ -e FILE="simple_graph.kt" $name
 ``` 
